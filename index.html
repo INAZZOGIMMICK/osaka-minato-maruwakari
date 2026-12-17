@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大阪市港区まるわかり｜人口・財政・KPI・区長・市議・歴史</title>
+<meta name="description" content="大阪市港区の人口・世帯、財政・税金、運営方針KPIの達成度、区長・市会議員、取り組みと歴史を、大阪市公式サイトの出典リンク付きで分かりやすくまとめた非公式の静的サイトです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大阪市港区まるわかり">
+<meta property="og:description" content="未来と世界にひらくまち・港区。人口80,676人、KPI達成6/9など、港区の今を数字で見る非公式まとめ。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --ink:#22304a; --muted:#5b6b84; --bg:#fdf6ec; --card:#ffffff;
+  --sea:#0e7c86; --sea-dark:#0a5a63; --sky:#bfe6ea; --sun:#ffb703;
+  --coral:#ef6461; --pink:#ffd9d6; --green:#2a9d6e; --amber:#e07a1f;
+  --line:#e8ddc9; --radius:18px;
+  --shadow:0 4px 18px rgba(34,48,74,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden}
+a{color:var(--sea-dark);word-break:break-all}
+img{max-width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
+/* ヒーロー（外部画像を使わずCSS装飾で代替） */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0a5a63 0%,#0e7c86 55%,#35a7b4 100%);
+  color:#fff;padding:44px 20px 84px;text-align:center}
+.hero::before{content:"";position:absolute;inset:auto -10% -46px -10%;height:96px;
+  background:radial-gradient(60px 34px at 40px 30px,rgba(255,255,255,.28) 60%,transparent 61%) repeat-x;
+  background-size:120px 60px;opacity:.7}
+.hero::after{content:"";position:absolute;right:-52px;top:-52px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,#ffd60a 0 38%,rgba(255,214,10,.35) 39% 62%,transparent 63%)}
+.hero .kicker{margin:0;font-size:.85rem;letter-spacing:.18em;opacity:.92}
+.hero h1{margin:.25em 0 .15em;font-size:clamp(1.9rem,7vw,3rem);line-height:1.25;position:relative;z-index:1}
+.hero .slogan{display:inline-block;margin:.4em 0 0;padding:.35em 1em;border:2px dashed rgba(255,255,255,.75);
+  border-radius:999px;font-weight:700;font-size:clamp(.95rem,3.6vw,1.15rem);position:relative;z-index:1}
+.hero .sub{margin:1em auto 0;max-width:640px;font-size:.95rem;opacity:.95;position:relative;z-index:1}
+.hero .meta{margin-top:1em;font-size:.82rem;opacity:.9;position:relative;z-index:1}
+.wave{display:block;width:100%;height:36px;margin-top:-36px;position:relative;z-index:2}
+/* タブ */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(253,246,236,.96);backdrop-filter:blur(4px);
+  padding:10px 0 8px;border-bottom:2px solid var(--line)}
+.tabs .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:960px;margin:0 auto;padding:0 16px}
+.tab-btn{appearance:none;border:2px solid var(--sea);background:#fff;color:var(--sea-dark);
+  border-radius:999px;padding:8px 4px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tab-btn[aria-selected="true"]{background:var(--sea);color:#fff}
+.tab-btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(min-width:720px){.tabs .grid{grid-template-columns:repeat(6,1fr)}}
+.panel{display:none;padding-top:22px}
+.panel.active{display:block}
+h2{font-size:1.45rem;margin:0 0 .4em;line-height:1.4}
+h3{font-size:1.12rem;margin:1.6em 0 .5em;border-left:6px solid var(--sun);padding-left:.5em;line-height:1.45}
+.lead{color:var(--muted);margin:.2em 0 1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.note{background:#fff7e0;border:1px solid #f0d48a;border-radius:14px;padding:12px 16px;font-size:.92rem}
+.small{font-size:.86rem;color:var(--muted)}
+/* 数字カード */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}.stats.cols3{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 12px;text-align:center}
+.stat .num{font-size:clamp(1.35rem,5vw,1.9rem);font-weight:800;color:var(--sea-dark);line-height:1.25}
+.stat .unit{font-size:.85rem;font-weight:700}
+.stat .label{font-size:.85rem;color:var(--muted);margin-top:.2em}
+/* ドーナツ */
+.kpi-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;text-align:center}
+.donut{position:relative;width:190px;height:190px;flex:0 0 auto}
+.donut svg{transform:rotate(-90deg)}
+.donut .track{fill:none;stroke:#eee3cb;stroke-width:22}
+.donut .arc{fill:none;stroke:var(--sea);stroke-width:22;stroke-linecap:round;
+  stroke-dasharray:502.65;stroke-dashoffset:502.65;transition:stroke-dashoffset 1.4s ease}
+.donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .pct{font-size:2.4rem;font-weight:800;color:var(--sea-dark);line-height:1.1}
+.donut .frac{font-size:.9rem;color:var(--muted);font-weight:700}
+/* 柱 */
+.pillars{display:grid;gap:10px;margin:14px 0}
+@media(min-width:720px){.pillars{grid-template-columns:repeat(2,1fr)}}
+.pillar{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.pillar .no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#5a3d00;
+  font-weight:800;display:flex;align-items:center;justify-content:center}
+.pillar p{margin:0;font-weight:700;line-height:1.55}
+.pillar .res{font-size:.86rem;color:var(--muted);font-weight:400}
+/* バー */
+.bar-row{margin:10px 0}
+.bar-row .bar-head{display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
+.bar-row .bar-head b{white-space:nowrap}
+.bar{height:16px;background:#f1e8d2;border-radius:999px;overflow:hidden;margin-top:3px}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sea),#35a7b4);
+  transition:width 1.1s ease}
+.bar.coral>i{background:linear-gradient(90deg,var(--coral),#ff9d8a)}
+.bar.sun>i{background:linear-gradient(90deg,#f59e0b,var(--sun))}
+.bar.green>i{background:linear-gradient(90deg,var(--green),#5cc48f)}
+.stack{display:flex;height:30px;border-radius:999px;overflow:hidden;margin:10px 0 4px;border:1px solid var(--line)}
+.stack>i{display:block;height:100%;width:0;transition:width 1.1s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem}
+.legend .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* KPIカード */
+.kpi{border-left:8px solid var(--green)}
+.kpi.miss{border-left-color:var(--coral);background:#fff5f3}
+.kpi h4{margin:0 0 .3em;font-size:1rem;line-height:1.6}
+.badge{display:inline-block;border-radius:999px;padding:.05em .8em;font-size:.82rem;font-weight:800;color:#fff;vertical-align:2px}
+.badge.a{background:var(--green)} .badge.b{background:var(--coral)}
+.kpi .pillar-tag{font-size:.82rem;color:var(--sea-dark);font-weight:700}
+.kpi dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:.6em 0 0;font-size:.94rem}
+.kpi dt{font-weight:700;color:var(--muted)} .kpi dd{margin:0}
+/* 人物・年表・一覧 */
+.people{display:grid;gap:14px}
+@media(min-width:720px){.people{grid-template-columns:repeat(2,1fr)}}
+.person h4{margin:0;font-size:1.15rem}
+.person .role{color:var(--sea-dark);font-weight:700;font-size:.9rem}
+.person ul{margin:.6em 0 0;padding-left:1.2em}
+.timeline{list-style:none;margin:14px 0;padding:0 0 0 18px;border-left:3px solid var(--sky)}
+.timeline li{position:relative;padding:0 0 18px 14px}
+.timeline li::before{content:"";position:absolute;left:-27px;top:8px;width:13px;height:13px;border-radius:50%;
+  background:var(--sun);border:3px solid #fff;box-shadow:0 0 0 2px var(--sky)}
+.timeline .year{font-weight:800;color:var(--sea-dark)}
+.timeline p{margin:.15em 0 0}
+.cards2{display:grid;gap:12px}
+@media(min-width:720px){.cards2{grid-template-columns:repeat(2,1fr)}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.mini h4{margin:0 0 .35em;font-size:1rem;line-height:1.55}
+.mini p{margin:0;font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:#e7f4f5;border:1px solid var(--sky);border-radius:999px;padding:.2em .9em;font-size:.9rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef7f7}
+td.r,th.r{text-align:right;white-space:nowrap}
+.sources{padding-left:1.4em}
+.sources li{margin:.55em 0}
+footer{margin-top:44px;border-top:2px solid var(--line);padding-top:18px;font-size:.9rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">OSAKA CITY MINATO-KU</p>
+  <h1>大阪市港区まるわかり</h1>
+  <p class="slogan">未来と世界にひらくまち・港区</p>
+  <p class="sub">暮らして楽しい・遊んで楽しい・働いて楽しいまちへ。合言葉は、ひとりも取りこぼさない「港（みんなと）マインド」。港区の人口、財政・税金、運営方針の達成度、区長・市会議員、取り組みと歴史を、数字と出典リンクでまとめた非公式ページです。</p>
+  <p class="meta">データ時点：2026年12月4日確認（大阪市公式サイト）</p>
+</header>
+<svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C200,36 400,2 600,18 C800,34 1000,4 1200,20 L1200,36 L0,36 Z" fill="#fdf6ec"/></svg>
+
+<nav class="tabs" aria-label="項目の切り替え">
+  <div class="grid" role="tablist">
+    <button class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">概要</button>
+    <button class="tab-btn" role="tab" id="tab-population" aria-controls="panel-population" aria-selected="false">人口</button>
+    <button class="tab-btn" role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false">財政・税金</button>
+    <button class="tab-btn" role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="false">ビジョンと達成度</button>
+    <button class="tab-btn" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false">区長・市議</button>
+    <button class="tab-btn" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">取り組み・歴史</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<!-- ============ 概要 ============ -->
+<section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+  <h2>概要 ― 港区の今をひと目で</h2>
+  <p class="lead">港区は大正14年（1925年）に西区・北区から分離して誕生し、2025年に区制100周年を迎えました。区の花はサクラとヒマワリ（昭和63年10月18日制定）です。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">80,676<span class="unit">人</span></div><div class="label">人口（令和7年国勢調査）</div></div>
+    <div class="stat"><div class="num">44,826<span class="unit">世帯</span></div><div class="label">世帯数（令和7年国勢調査）</div></div>
+    <div class="stat"><div class="num">7.86<span class="unit">km²</span></div><div class="label">面積</div></div>
+    <div class="stat"><div class="num">約67<span class="unit">%</span></div><div class="label">令和7年度KPI達成率（6/9）</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">公式スローガンと達成度</h3>
+    <p>スローガンは「未来と世界にひらくまち・港区」。使命は「暮らして楽しい・遊んで楽しい・働いて楽しいまちへ。合言葉は、ひとりも取りこぼさない『港（みんなと）マインド』」です。令和7年度のKPI 9項目のうち、達成（A）は6項目、未達成（B）は3項目でした。</p>
+    <div class="kpi-hero">
+      <div class="donut" role="img" aria-label="KPI達成率 約67パーセント、9項目中6項目達成">
+        <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true">
+          <circle class="track" cx="95" cy="95" r="80"></circle>
+          <circle class="arc" id="donut-arc" cx="95" cy="95" r="80"></circle>
+        </svg>
+        <div class="center"><div class="pct">約67%</div><div class="frac">達成 6 / 9項目</div></div>
+      </div>
+      <div style="max-width:420px;text-align:left">
+        <p style="margin-top:0"><b>未達成の3項目</b>は、街頭犯罪の発生件数、子育てマップを「参考にしている」割合、「夢や目標を持っている」子が全国平均未満の学校数です。詳しくは「ビジョンと達成度」タブへ。</p>
+        <p class="small">※令和7年度の実績に対する区の自己評価（令和8年6月10日の進捗管理）。A＝目標達成、B＝未達成。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>5本の柱</h3>
+  <div class="pillars">
+    <div class="pillar"><div class="no">1</div><p>区民主体のまちづくり<br><span class="res">地域の取組が自律的に進んでいると思う割合 95.4％（A）／町会加入率向上の情報発信・取組 年82回（A）</span></p></div>
+    <div class="pillar"><div class="no">2</div><p>安全・安心・快適なまちづくり<br><span class="res">防災学習会・訓練等の防災活動は全地域で実施（A）／街頭犯罪356件（B）</span></p></div>
+    <div class="pillar"><div class="no">3</div><p>だれもが健やかにいきいきと暮らせるまちづくり<br><span class="res">見守りコーディネーターへの相談実人数 9,004人（A）／居場所づくり活動の参加者数 延べ104,546人（A）</span></p></div>
+    <div class="pillar"><div class="no">4</div><p>「まちぐるみで子育て」と「多様な学び」を応援するまちづくり<br><span class="res">子育てマップ「参考にしている」割合 69％（B）／「夢や目標を持っている」子が全国平均未満の学校数 小学校4校・中学校5校（B）</span></p></div>
+    <div class="pillar"><div class="no">5</div><p>訪れたい魅力と活気あふれるまちづくり<br><span class="res">魅力発信が有効と評価する参加者の割合 83.7％（A）</span></p></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">ビジョンと区役所</h3>
+    <ul>
+      <li><b>ビジョン：</b>港区まちづくりビジョン（次期「港区将来ビジョン」を策定中）。現行ビジョンは令和8年度末まで／次期は令和9年4月〜令和13年3月。</li>
+      <li><b>誕生：</b>大正14年（1925年）に西区・北区から分離して誕生。2025年に区制100周年。</li>
+      <li><b>区の花：</b>サクラとヒマワリ（昭和63年10月18日制定）</li>
+      <li><b>区役所：</b>〒552-8510 大阪市港区市岡1丁目15番25号</li>
+    </ul>
+  </div>
+
+  <div class="note"><b>このページについて：</b>大阪市・港区役所の公式ページではありません。数値は大阪市公式サイトの公開資料をもとにまとめています。最新の正確な情報は、ページ末尾の出典リンク先でご確認ください。</div>
+</section>
+
+<!-- ============ 人口 ============ -->
+<section class="panel" id="panel-population" role="tabpanel" aria-labelledby="tab-population">
+  <h2>人口 ― 80,676人・44,826世帯</h2>
+  <p class="lead">令和7年国勢調査（確報）・2025年10月1日現在で、港区の人口は80,676人、世帯数は44,826世帯です。令和2年比では−272人（−0.3％）でした。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">80,676<span class="unit">人</span></div><div class="label">総人口（令和7年国勢調査）</div></div>
+    <div class="stat"><div class="num">44,826<span class="unit">世帯</span></div><div class="label">世帯数</div></div>
+    <div class="stat"><div class="num">39,016<span class="unit">人</span></div><div class="label">男性</div></div>
+    <div class="stat"><div class="num">41,660<span class="unit">人</span></div><div class="label">女性</div></div>
+  </div>
+  <div class="stats cols3">
+    <div class="stat"><div class="num">1.8<span class="unit">人</span></div><div class="label">1世帯あたり</div></div>
+    <div class="stat"><div class="num">7.86<span class="unit">km²</span></div><div class="label">面積</div></div>
+    <div class="stat"><div class="num">10,264<span class="unit">人/km²</span></div><div class="label">人口密度</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">年齢3区分（令和7年国勢調査）</h3>
+    <div class="stack" role="img" aria-label="年少人口9.1パーセント、生産年齢人口64.4パーセント、老年人口26.5パーセント">
+      <i data-w="9.1" style="background:#ffb703"></i><i data-w="64.4" style="background:#0e7c86"></i><i data-w="26.5" style="background:#ef6461"></i>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:#ffb703"></span>年少人口（0〜14歳）7,031人（9.1％）</span>
+      <span><span class="dot" style="background:#0e7c86"></span>生産年齢人口（15〜64歳）49,809人（64.4％）</span>
+      <span><span class="dot" style="background:#ef6461"></span>老年人口（65歳以上）20,491人（26.5％）</span>
+    </div>
+    <p class="small">老年人口のうち75歳以上は12,536人（16.2％）。年齢3区分は令和7年国勢調査の区別集計（二次集計）によるもので、構成比は年齢不詳を除いています。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">人口の推移（国勢調査）</h3>
+    <div class="bar-row"><div class="bar-head"><span>2015年</span><b>82,035人</b></div><div class="bar"><i data-w="100"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>2020年</span><b>80,948人</b></div><div class="bar"><i data-w="98.7"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>2025年</span><b>80,676人</b></div><div class="bar sun"><i data-w="98.3"></i></div></div>
+    <p class="small">令和2年比 −272人（−0.3％）。</p>
+  </div>
+
+  <div class="cards2">
+    <div class="mini">
+      <h4>推計人口（令和8年9月1日現在）</h4>
+      <p>推計人口は<b>80,990人</b>、推計世帯は<b>45,234世帯</b>です（令和7年国勢調査速報基準）。</p>
+    </div>
+    <div class="mini">
+      <h4>外国人住民</h4>
+      <p>住民基本台帳ベースでは、外国人住民は令和5年3月の3,678人（4.63％）から令和7年9月に5,712人（7.08％）へ増えています（港区役所資料）。</p>
+    </div>
+    <div class="mini">
+      <h4>将来推計</h4>
+      <p>区の将来推計では、2050年の人口は約6万8千人と見込まれています。</p>
+    </div>
+  </div>
+
+  <h3>町名一覧（16町）</h3>
+  <div class="chips">
+    <span class="chip">池島</span><span class="chip">石田</span><span class="chip">磯路</span><span class="chip">市岡</span>
+    <span class="chip">市岡元町</span><span class="chip">海岸通</span><span class="chip">港晴</span><span class="chip">田中</span>
+    <span class="chip">築港</span><span class="chip">波除</span><span class="chip">福崎</span><span class="chip">弁天</span>
+    <span class="chip">三先</span><span class="chip">南市岡</span><span class="chip">八幡屋</span><span class="chip">夕凪</span>
+  </div>
+</section>
+
+<!-- ============ 財政・税金 ============ -->
+<section class="panel" id="panel-finance" role="tabpanel" aria-labelledby="tab-finance">
+  <h2>財政・税金 ― お金は大阪市全体で動く</h2>
+  <div class="note"><b>大事な前提：</b>港区には区だけの独立した予算（歳入・歳出総額）はありません。大阪市の予算では「区はすべて一般会計」で、区役所の事業は市予算の一部として公表されます。</div>
+
+  <div class="stats cols3">
+    <div class="stat"><div class="num">2兆309<span class="unit">億円</span></div><div class="label">大阪市一般会計（令和7年度当初予算）</div></div>
+    <div class="stat"><div class="num">3兆6,118<span class="unit">億円</span></div><div class="label">全会計（令和7年度）</div></div>
+    <div class="stat"><div class="num">8,532<span class="unit">億円</span></div><div class="label">市税（令和7年度）</div></div>
+  </div>
+  <p class="small">財政の数値は令和7年度（2025年度）当初予算・大阪市全体のものです。一般会計は20,309億円です。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">歳出の使い道（令和7年度・大阪市全体）</h3>
+    <div class="bar-row"><div class="bar-head"><span>福祉費（生活保護・高齢者福祉など）</span><b>6,893億円（33.9％）</b></div><div class="bar"><i data-w="100"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>教育費（小中学校・教育委員会関係）</span><b>3,118億円（15.4％）</b></div><div class="bar"><i data-w="45.2"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>こども青少年費（保育・子育て支援）</span><b>2,316億円（11.4％）</b></div><div class="bar"><i data-w="33.6"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>総務費（区のまちづくり事業等を含む）</span><b>1,550億円（7.6％）</b></div><div class="bar"><i data-w="22.5"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>土木費（道路・公園など）</span><b>1,480億円（7.3％）</b></div><div class="bar"><i data-w="21.5"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>公債費（市債の返済）</span><b>1,467億円（7.2％）</b></div><div class="bar coral"><i data-w="21.3"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>健康費（保健所・医療関係）</span><b>826億円（4.1％）</b></div><div class="bar green"><i data-w="12"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>住宅費（市営住宅など）</span><b>642億円（3.2％）</b></div><div class="bar green"><i data-w="9.3"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>経済戦略費（産業・観光振興）</span><b>603億円（3.0％）</b></div><div class="bar green"><i data-w="8.7"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>環境費（ごみ収集など）</span><b>443億円（2.2％）</b></div><div class="bar green"><i data-w="6.4"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>消防費</span><b>426億円（2.1％）</b></div><div class="bar green"><i data-w="6.2"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>港湾費（大阪港の整備・運営）</span><b>250億円（1.2％）</b></div><div class="bar sun"><i data-w="3.6"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>大学費（大阪公立大学など）</span><b>248億円（1.2％）</b></div><div class="bar sun"><i data-w="3.6"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>議会費</span><b>26億円（0.1％）</b></div><div class="bar"><i data-w="0.4"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>その他</span><b>20億円（0.1％）</b></div><div class="bar"><i data-w="0.3"></i></div></div>
+    <p class="small">福祉・子育て・教育（福祉費＋こども青少年費＋教育費）で約1兆2,327億円、全体の約6割を占めます。市民1人当たりの歳出は約72万7千円（市の「財政のあらまし」算定）です。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">市税の内訳（令和7年度 8,532億円）</h3>
+    <div class="bar-row"><div class="bar-head"><span>固定資産税</span><b>3,451億円（40.4％）</b></div><div class="bar"><i data-w="100"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>市民税（個人）</span><b>2,503億円（29.3％）</b></div><div class="bar sun"><i data-w="72.5"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>市民税（法人）</span><b>1,232億円（14.4％）</b></div><div class="bar coral"><i data-w="35.7"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>都市計画税</span><b>701億円（8.2％）</b></div><div class="bar"><i data-w="20.3"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>市たばこ税</span><b>316億円（3.7％）</b></div><div class="bar green"><i data-w="9.2"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>事業所税</span><b>302億円（3.5％）</b></div><div class="bar green"><i data-w="8.8"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>軽自動車税</span><b>23億円（0.3％）</b></div><div class="bar"><i data-w="0.7"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>入湯税</span><b>3億円（0.0％）</b></div><div class="bar"><i data-w="0.1"></i></div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">港区の主要施策予算（令和8年度）</h3>
+    <p class="small">5つの柱の合計は約1億7,300万円です。</p>
+    <div class="bar-row"><div class="bar-head"><span>区民主体のまちづくり</span><b>6,300万円</b></div><div class="bar"><i data-w="100"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>「まちぐるみで子育て」と「多様な学び」</span><b>5,300万円</b></div><div class="bar sun"><i data-w="84.1"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>健やかにいきいきと暮らせるまちづくり</span><b>3,600万円</b></div><div class="bar green"><i data-w="57.1"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>訪れたい魅力と活気あふれるまちづくり</span><b>1,600万円</b></div><div class="bar coral"><i data-w="25.4"></i></div></div>
+    <div class="bar-row"><div class="bar-head"><span>安全・安心・快適なまちづくり</span><b>500万円</b></div><div class="bar"><i data-w="7.9"></i></div></div>
+    <p class="small">港区には区だけの独立した予算（歳入・歳出総額）はありません。大阪市の予算では「区はすべて一般会計」で、区役所の事業は市予算の一部として公表されます。上の金額は、区の運営方針に載る主要施策の予算です（人件費など区役所運営経費の総額ではありません）。</p>
+  </div>
+</section>
+
+<!-- ============ ビジョンと達成度 ============ -->
+<section class="panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision">
+  <h2>ビジョンと達成度 ― KPI 9項目中6達成</h2>
+  <p class="lead">スローガンは「未来と世界にひらくまち・港区」。使命は「暮らして楽しい・遊んで楽しい・働いて楽しいまちへ。合言葉は、ひとりも取りこぼさない『港（みんなと）マインド』」です。ビジョンは港区まちづくりビジョン（次期「港区将来ビジョン」を策定中）で、現行ビジョンは令和8年度末まで、次期は令和9年4月〜令和13年3月です。以下は令和7年度のKPI 9項目の実績です。</p>
+
+  <div class="card kpi">
+    <span class="pillar-tag">区民主体</span>
+    <h4>地域の取組が自律的に進んでいると思う割合 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>90％以上</dd><dt>実績</dt><dd><b>95.4％</b></dd></dl>
+  </div>
+  <div class="card kpi">
+    <span class="pillar-tag">区民主体</span>
+    <h4>町会加入率向上の情報発信・取組 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>年50回以上</dd><dt>実績</dt><dd><b>年82回</b></dd></dl>
+  </div>
+  <div class="card kpi">
+    <span class="pillar-tag">安全・安心</span>
+    <h4>防災学習会・訓練等の防災活動の実施 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>全地域で実施</dd><dt>実績</dt><dd><b>全地域で実施</b></dd></dl>
+  </div>
+  <div class="card kpi miss">
+    <span class="pillar-tag">安全・安心</span>
+    <h4>街頭犯罪の発生件数 <span class="badge b">B 未達成</span></h4>
+    <dl><dt>目標</dt><dd>毎年度前年以下</dd><dt>実績</dt><dd><b>356件（前年350件）</b></dd></dl>
+  </div>
+  <div class="card kpi">
+    <span class="pillar-tag">健やかに</span>
+    <h4>見守りコーディネーターへの相談実人数 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>年7,000人以上</dd><dt>実績</dt><dd><b>9,004人</b></dd></dl>
+  </div>
+  <div class="card kpi">
+    <span class="pillar-tag">健やかに</span>
+    <h4>居場所づくり活動の参加者数 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>前年より増加</dd><dt>実績</dt><dd><b>延べ104,546人（前年91,419人）</b></dd></dl>
+  </div>
+  <div class="card kpi miss">
+    <span class="pillar-tag">子育て・学び</span>
+    <h4>子育てマップ「参考にしている」割合 <span class="badge b">B 未達成</span></h4>
+    <dl><dt>目標</dt><dd>令和8年度末までに80％以上</dd><dt>実績</dt><dd><b>69％（前年60％）</b></dd></dl>
+  </div>
+  <div class="card kpi miss">
+    <span class="pillar-tag">子育て・学び</span>
+    <h4>「夢や目標を持っている」子が全国平均未満の学校数 <span class="badge b">B 未達成</span></h4>
+    <dl><dt>目標</dt><dd>小・中とも3校以下</dd><dt>実績</dt><dd><b>小学校4校・中学校5校</b></dd></dl>
+  </div>
+  <div class="card kpi">
+    <span class="pillar-tag">魅力・活気</span>
+    <h4>魅力発信が有効と評価する参加者の割合 <span class="badge a">A 達成</span></h4>
+    <dl><dt>目標</dt><dd>60％以上</dd><dt>実績</dt><dd><b>83.7％</b></dd></dl>
+  </div>
+
+  <div class="note">令和7年度の実績に対する区の自己評価（令和8年6月10日の進捗管理）。A＝目標達成、B＝未達成。</div>
+</section>
+
+<!-- ============ 区長・市議 ============ -->
+<section class="panel" id="panel-people" role="tabpanel" aria-labelledby="tab-people">
+  <h2>区長・市議 ― 港区を代表する人たち</h2>
+
+  <div class="card person">
+    <p class="role" style="margin:0">港区長（2026年（令和8年）4月就任）</p>
+    <h4>間嶋 淳（まじま あつし）</h4>
+    <p><b>「誰もが安心して住み続けられるまち」へ — 最重点は災害に強いまちづくり</b></p>
+    <p>1987年に大阪市役所に入庁し、水道局・危機管理室・経済戦略局など7つの局・室を経験。災害共済や博物館機構など3法人への派遣経験もある。防災やコロナ禍での博物館運営の経験から「区民の安全・安心なくらしに貢献したい」と区長公募に応募した。日課は1日2万歩のウォーキング。</p>
+    <p class="small">前任は山口照美区長（2022年4月〜2026年3月、任期満了で退任）です。</p>
+    <h3>重点3件</h3>
+    <ul>
+      <li>南海トラフ巨大地震などに備える防災力の強化</li>
+      <li>多文化・多世代の交流が進む、安心して住み続けられるまち</li>
+      <li>大阪港・朝潮橋・弁天町、3エリアそれぞれの魅力づくり</li>
+    </ul>
+  </div>
+
+  <h3>大阪市会議員（港区・定数2）</h3>
+  <div class="people">
+    <div class="card person" style="margin:0">
+      <p class="role" style="margin:0">大阪市会議員</p>
+      <h4>藤田 あきら（ふじた あきら）</h4>
+      <ul>
+        <li>大阪維新の会・4期</li>
+        <li>昭和56年12月23日生</li>
+        <li>市会運営委員／財政総務委員／大都市・税財政制度特別委員長</li>
+        <li>事務所：港区夕凪2-18-10</li>
+      </ul>
+    </div>
+    <div class="card person" style="margin:0">
+      <p class="role" style="margin:0">大阪市会議員</p>
+      <h4>西 徳人（にし のりひと）</h4>
+      <ul>
+        <li>公明党・4期</li>
+        <li>昭和38年8月11日生</li>
+        <li>市会運営委員／財政総務委員／大都市・税財政制度特別委員</li>
+        <li>事務所：港区磯路2-11-3</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">2023年4月の市議選（港区・定数2）では藤田あきら氏が11,696票、西徳人氏が9,595票で当選しました。大阪市会全体は81人で、現職の任期は令和9年4月29日までです。</p>
+</section>
+
+<!-- ============ 取り組み・歴史 ============ -->
+<section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
+  <h2>取り組み・歴史</h2>
+
+  <h3>取り組み（9件）</h3>
+  <div class="cards2">
+    <div class="mini"><h4>区制100周年（2025年）</h4><p class="small">令和7年4月29日 記念式典</p><p>1925年の区誕生から100年。天保山大観覧車の特別ライトアップ、記念誌「このまちの歩みと未来ー」の発行、未来を描くイラスト募集などを行った。</p></div>
+    <div class="mini"><h4>港区民まつり</h4><p class="small">毎年秋・八幡屋公園</p><p>令和7年10月12日に「区制100周年記念 第51回港区民まつり」を開催。区を代表する地域イベント。</p></div>
+    <div class="mini"><h4>万博の玄関口・弁天町</h4><p class="small">2025年</p><p>大阪・関西万博では弁天町が交通の結節点に。万博「大阪ウィーク」では港区を含む9区が歴史・名所を紹介する映像を放映し、会場ゾーンには3日間で約65,000人が来場した。JR弁天町駅の新駅舎も供用開始。</p></div>
+    <div class="mini"><h4>みなとオアシス大阪港・天保山</h4><p class="small">平成29年10月29日 登録</p><p>全国102箇所目のみなとオアシス。代表施設は天保山西岸壁船客待合所で、築港・天保山にぎわいまちづくり実行委員会が運営する。</p></div>
+    <div class="mini"><h4>天保山客船ターミナルとクルーズ船</h4><p class="small">令和6年5月 リニューアル</p><p>ターミナルがリニューアルオープンし、同年10月には22万総トン級の大型客船に対応する岸壁整備が完了。「大阪の新たな海の玄関口」として母港化構想が進む。</p></div>
+    <div class="mini"><h4>3エリアの活性化</h4><p class="small">継続中</p><p>東部・弁天町、中部・朝潮橋、西部・築港・天保山の3エリアごとにプランを推進。スポーツイベントやデジタルスタンプラリー、コスプレイベントの共催などが行われている。</p></div>
+    <div class="mini"><h4>防災のまちづくり</h4><p class="small">令和7年度 全地域で実施</p><p>自主防災組織による学習会・訓練を全地域で実施し目標を達成。外国人向けの防災啓発にも企業等と協力して取り組んでいる。</p></div>
+    <div class="mini"><h4>子育てと学びの応援</h4><p class="small">継続中</p><p>学習支援の「みなと塾」、出前授業や職場体験のキャリア教育、港区子育てマップの発行など。子育てマップの活用度は目標に届かず、改善が課題。</p></div>
+    <div class="mini"><h4>港区土地区画整理記念・交流会館</h4><p class="small">令和6年4月 開館</p><p>戦後の復興土地区画整理事業を記念する「出会いと交流の起点」をめざす施設。</p></div>
+  </div>
+
+  <h3>港区の歴史（9件）</h3>
+  <ol class="timeline">
+    <li><span class="year">江戸時代</span><p>河村瑞賢が安治川を開削。市岡新田など大規模な新田開発が進んだ</p></li>
+    <li><span class="year">1897年</span><p>大阪市に編入され、天保山周辺で築港工事が始まる</p></li>
+    <li><span class="year">1903年</span><p>築港大桟橋が完成し、市電も開業。「大阪の海の玄関口」として発展</p></li>
+    <li><span class="year">1925年</span><p>西区・北区から分離して港区が誕生</p></li>
+    <li><span class="year">1945年</span><p>大阪大空襲で市内最大級の被害を受ける</p></li>
+    <li><span class="year">1946〜1992年</span><p>区の約87％に2mの盛土を行う復興土地区画整理を実施</p></li>
+    <li><span class="year">1961年</span><p>JR大阪環状線と地下鉄（現・中央線）が開通し、弁天町が交通の要衝に</p></li>
+    <li><span class="year">2017年</span><p>みなとオアシス大阪港・天保山が登録</p></li>
+    <li><span class="year">2025年</span><p>区制100周年</p></li>
+  </ol>
+</section>
+
+<!-- ============ 出典 ============ -->
+<section class="card" aria-labelledby="sources-title">
+  <h3 id="sources-title" style="margin-top:0">出典（大阪市公式サイト）</h3>
+  <p class="small">このページは静的なまとめです。数値や制度は変わることがありますので、最新情報は下記の出典リンク先でご確認ください。</p>
+  <ol class="sources">
+    <li>港区の概要（大阪市）<br><a href="https://www.city.osaka.lg.jp/minato/page/0000161778.html">https://www.city.osaka.lg.jp/minato/page/0000161778.html</a></li>
+    <li>区長就任あいさつ・プロフィール（港区）<br><a href="https://www.city.osaka.lg.jp/minato/page/0000675489.html">https://www.city.osaka.lg.jp/minato/page/0000675489.html</a></li>
+    <li>令和7年度 港区運営方針（達成状況）<br><a href="https://www.city.osaka.lg.jp/minato/page/0000680107.html">https://www.city.osaka.lg.jp/minato/page/0000680107.html</a></li>
+    <li>令和8年度 港区運営方針（案）<br><a href="https://www.city.osaka.lg.jp/minato/page/0000671937.html">https://www.city.osaka.lg.jp/minato/page/0000671937.html</a></li>
+    <li>区制100周年の取組み（港区）<br><a href="https://www.city.osaka.lg.jp/minato/page/0000604386.html">https://www.city.osaka.lg.jp/minato/page/0000604386.html</a></li>
+    <li>令和7年度 当初予算（大阪市財政局）<br><a href="https://www.city.osaka.lg.jp/zaisei/page/0000646792.html">https://www.city.osaka.lg.jp/zaisei/page/0000646792.html</a></li>
+    <li>財政のあらまし 令和7年6月（PDF）<br><a href="https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000679/679673/R7.6.aramashi.pdf">https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000679/679673/R7.6.aramashi.pdf</a></li>
+    <li>推計人口（大阪市）<br><a href="https://www.city.osaka.lg.jp/toshikeikaku/page/0000541634.html">https://www.city.osaka.lg.jp/toshikeikaku/page/0000541634.html</a></li>
+    <li>令和7年国勢調査 確報統計表（PDF）<br><a href="https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000683/683542/01_R7kokusei-kakuhou-toukeihyou1.pdf">https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000683/683542/01_R7kokusei-kakuhou-toukeihyou1.pdf</a></li>
+    <li>選挙区別名簿・港区（大阪市会）<br><a href="https://www.city.osaka.lg.jp/shikai/page/0000310465.html">https://www.city.osaka.lg.jp/shikai/page/0000310465.html</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>「大阪市港区まるわかり」は個人が作成した非公式の静的サイトです。大阪市・港区役所とは関係ありません。掲載データの時点は2026年12月4日確認（大阪市公式サイト）で、項目ごとの基準日は本文に明記しています。誤りや古い情報を見つけたら、出典リンク先の公式情報を優先してください。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function activate(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("active", on);
+    });
+    if (focus) tab.focus();
+    animateBars();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ activate(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) activate(tabs[j], true);
+    });
+  });
+  function animateBars(){
+    document.querySelectorAll(".panel.active [data-w]").forEach(function(el){
+      var w = el.getAttribute("data-w") + "%";
+      if (reduce) { el.style.width = w; return; }
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.style.width = w; }); });
+    });
+  }
+  // KPIドーナツ（6/9 ≒ 67%）
+  var arc = document.getElementById("donut-arc");
+  var circ = 2 * Math.PI * 80;
+  var target = circ * (1 - 6 / 9);
+  if (reduce) {
+    arc.style.transition = "none";
+    arc.style.strokeDashoffset = target;
+  } else {
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      arc.style.strokeDashoffset = target;
+    });});
+  }
+  animateBars();
+})();
+</script>
+</body>
+</html>
