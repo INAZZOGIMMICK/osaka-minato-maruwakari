@@ -10,6 +10,7 @@
 <meta property="og:description" content="未来と世界にひらくまち・港区。人口80,676人、KPI達成6/9など、港区の今を数字で見る非公式まとめ。">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
+<script>if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reveal-on");</script>
 <style>
 :root{
   --ink:#22304a; --muted:#5b6b84; --bg:#fdf6ec; --card:#ffffff;
@@ -154,9 +155,14 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .sources{padding-left:1.4em}
 .sources li{margin:.55em 0}
 footer{margin-top:44px;border-top:2px solid var(--line);padding-top:18px;font-size:.9rem;color:var(--muted)}
+/* スクロールリビール（JS有効・動き許可時のみ初期非表示。JS無効時は全表示） */
+.reveal-on .reveal{opacity:0;transform:translateY(24px)}
+.reveal-on .reveal.revealed{opacity:1;transform:translateY(0);
+  transition:opacity .7s ease-out,transform .7s cubic-bezier(.22,1,.36,1)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal-on .reveal{opacity:1;transform:none}
 }
 
 /* 言語切替 */
@@ -819,12 +825,55 @@ html[lang="en"] .stat .unit{display:block;font-size:.72rem;margin-top:.15em}
       }, {threshold: 0.35, rootMargin: "0px 0px -6% 0px"})
     : null;
 
+  /* ---------- スクロールリビール ----------
+     本文ブロックが画面に入ったら下から浮き上がりながらフェードイン。
+     一度表示されたらそのタブを見ている間は消えない（unobserve）。
+     タブを開き直したときは preparePanel でリセットして再び動く。 */
+  var revealIO = (io && document.documentElement.classList.contains("reveal-on"))
+    ? new IntersectionObserver(function(entries){
+        var visible = [];
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) visible.push(entry);
+          else if (entry.boundingClientRect.bottom < 0){
+            /* 速いスクロールで飛び越えたブロックは透明のまま残さず即表示 */
+            revealIO.unobserve(entry.target);
+            entry.target.style.transitionDelay = "0ms";
+            entry.target.classList.add("revealed");
+          }
+        });
+        visible.sort(function(a, b){
+          var pos = a.target.compareDocumentPosition(b.target);
+          return (pos & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+        });
+        visible.forEach(function(entry, i){
+          revealIO.unobserve(entry.target);
+          entry.target.style.transitionDelay = Math.min(i * 70, 420) + "ms";
+          entry.target.classList.add("revealed");
+        });
+      }, {threshold: 0.08, rootMargin: "0px 0px -4% 0px"})
+    : null;
+  function prepareReveal(panel){
+    if (!revealIO || !panel) return;
+    panel.querySelectorAll(
+      ":scope > h2, :scope > h3, :scope > .lead, :scope > .stats-note," +
+      ":scope > p.small, :scope > .card, :scope > .note, :scope > .chips," +
+      ".stat, .pillar, .mini, .person, .timeline li"
+    ).forEach(function(el){
+      el.classList.add("reveal");
+      el.classList.remove("revealed");
+      el.style.transitionDelay = "0ms";
+      revealIO.unobserve(el);
+      revealIO.observe(el);
+    });
+  }
+
   function targetsIn(panel){
     return Array.prototype.slice.call(
       panel.querySelectorAll(".stat, .donut, .bar-row, .stack, .kpi"));
   }
   function preparePanel(panel){
     if (!panel) return;
+    prepareReveal(panel);
     if (reduce){
       panel.querySelectorAll("[data-w]").forEach(function(el){
         el.style.width = el.getAttribute("data-w") + "%";
