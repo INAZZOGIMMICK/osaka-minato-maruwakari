@@ -45,10 +45,11 @@ img{max-width:100%}
   padding:10px 0 8px;border-bottom:2px solid var(--line)}
 .tabs .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:960px;margin:0 auto;padding:0 16px}
 .tab-btn{appearance:none;border:2px solid var(--sea);background:#fff;color:var(--sea-dark);
-  border-radius:999px;padding:8px 4px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit}
+  border-radius:999px;padding:11px 2px;min-height:44px;line-height:1.35;
+  font-size:min(.9rem,3.1vw);font-weight:700;cursor:pointer;font-family:inherit}
 .tab-btn[aria-selected="true"]{background:var(--sea);color:#fff}
 .tab-btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-@media(min-width:720px){.tabs .grid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:720px){.tabs .grid{grid-template-columns:repeat(6,1fr)}.tab-btn{font-size:min(.9rem,1.65vw)}}
 .panel{display:none;padding-top:22px}
 .panel.active{display:block}
 h2{font-size:1.45rem;margin:0 0 .4em;line-height:1.4}
